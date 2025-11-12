@@ -1,0 +1,2761 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100vh;
+    width: 100%;
+    -webkit-overflow-scrolling: touch;
+    touch-action: manipulation;
+    font-size: 14px;
+}
+
+/* Background with bg.jpg - Mobile optimized */
+.game-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Background decorations - hidden when using bg.jpg */
+.background-decorations {
+    display: none;
+}
+
+/* Main game container - Mobile first design */
+.game-container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    margin: 0 auto;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Game Title Banner - Mobile Style */
+.game-title-banner {
+    background: transparent;
+    padding: 4px 8px;
+    text-align: center;
+    margin: 0;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 100;
+}
+
+.game-title {
+    font-size: clamp(1.2em, 5vw, 1.8em);
+    font-weight: 900;
+    background: linear-gradient(135deg, 
+        #4169E1 0%, 
+        #FF1493 30%, 
+        #FFD700 60%, 
+        #FF8C00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 
+        3px 3px 0px rgba(0, 0, 0, 0.1),
+        0 0 20px rgba(255, 215, 0, 0.3);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'Arial Black', Arial, sans-serif;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.2));
+    position: relative;
+}
+
+.game-title::before {
+    content: 'SWEET BONANZA';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(65, 105, 225, 0.3) 0%, 
+        rgba(255, 20, 147, 0.3) 30%, 
+        rgba(255, 215, 0, 0.3) 60%, 
+        rgba(255, 140, 0, 0.3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    z-index: -1;
+    filter: blur(2px);
+}
+
+/* Top Banner */
+.top-banner {
+    background: transparent;
+    color: rgba(255, 255, 255, 0.95);
+    padding: 3px 6px;
+    text-align: center;
+    margin: 0;
+    box-shadow: none;
+    font-weight: bold;
+    font-size: clamp(0.4em, 2vw, 0.55em);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    line-height: 1.3;
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.top-banner span {
+    display: inline-block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Main game layout */
+.main-game-layout {
+    display: flex;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Left Panel */
+.left-panel {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.buy-feature-box {
+    background: linear-gradient(135deg, #FF8C00 0%, #FF6B9D 100%);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+}
+
+.buy-feature-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.5);
+}
+
+.buy-feature-box:active {
+    transform: translateY(0);
+}
+
+.buy-feature-box.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.box-label {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.box-value {
+    font-size: 1.4em;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.buy-feature-btn {
+    width: 100%;
+    padding: 8px;
+    background: white;
+    color: #FF6B9D;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.8em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.buy-feature-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.buy-feature-btn:active {
+    transform: translateY(0);
+}
+
+.win-box {
+    background: linear-gradient(135deg, #32CD32 0%, #4CAF50 100%);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 4px 15px rgba(50, 205, 50, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    text-align: center;
+}
+
+.win-box .box-label {
+    color: white;
+}
+
+.win-box .box-value {
+    color: white;
+    font-size: 1.3em;
+}
+
+.box-feature {
+    font-size: 0.65em;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 8px 0;
+    line-height: 1.4;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.feature-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.feature-toggle:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.feature-toggle.active {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.toggle-arrow {
+    font-size: 1.2em;
+    color: white;
+    font-weight: bold;
+}
+
+.toggle-status {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.feature-toggle-btn {
+    width: 100%;
+    padding: 6px;
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+    border: 2px solid white;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.7em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.feature-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.freespin-indicator {
+    background: linear-gradient(135deg, #FFD700, #FFED4E);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    animation: freespinPulse 2s ease-in-out infinite;
+}
+
+.freespin-label {
+    font-size: 0.75em;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.freespin-count {
+    font-size: 2em;
+    font-weight: bold;
+    color: #333;
+}
+
+@keyframes freespinPulse {
+    0%, 100% {
+        box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* Center Panel - Game Board */
+.center-panel {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 10px;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* Cloud decorations for sky background */
+.center-panel::before,
+.center-panel::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Cloud decorations - hidden when using bg.jpg */
+.center-panel::before,
+.center-panel::after {
+    display: none;
+}
+
+.game-board-wrapper {
+    width: 100%;
+    max-width: min(600px, 90vw);
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden; /* Prevent any content from going outside the wrapper */
+}
+
+/* Candy Cane Border */
+.candy-cane-border {
+    position: relative;
+    padding: 3px;
+    background: repeating-linear-gradient(
+        45deg,
+        #FF0000 0px,
+        #FF0000 10px,
+        #FFFFFF 10px,
+        #FFFFFF 20px
+    );
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden; /* Prevent any content from going outside the border */
+}
+
+.game-board-container {
+    background: transparent; /* Transparent for sky background */
+    border-radius: 6px;
+    padding: 3px;
+    position: relative;
+    overflow: hidden; /* Prevent symbols from going outside the frame */
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 2px;
+    aspect-ratio: 6/5;
+    width: 100%;
+    position: relative;
+    overflow: hidden; /* Prevent symbols from going outside the grid */
+}
+
+/* Cell styling */
+.cell {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden; /* Prevent symbols from going outside the cell */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.3s var(--animation-ease), filter 0.3s var(--animation-ease);
+    position: relative;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 1px;
+}
+
+.cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    transform: scale(2.5);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+/* Spinning state - only images move, cells stay fixed */
+.cell.spinning {
+    position: relative;
+    overflow: hidden; /* Prevent symbols from going outside the cell */
+}
+
+.cell.spinning img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: none;
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform-origin: center center;
+    -webkit-transform-origin: center center;
+}
+
+.multiplier-value {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #000;
+    font-weight: bold;
+    font-size: 0.9em;
+    padding: 3px 8px;
+    border-radius: 12px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 215, 0, 0.6);
+    z-index: 10;
+    animation: multiplierPulse 1.5s ease-in-out infinite;
+    font-family: 'Arial', sans-serif;
+    pointer-events: none;
+}
+
+@keyframes multiplierPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 215, 0, 0.6);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.8);
+    }
+}
+
+/* Call to Action Banner - Mobile */
+.call-to-action-banner {
+    background: transparent;
+    padding: 3px 6px;
+    text-align: center;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.call-to-action-banner span {
+    font-size: clamp(0.6em, 2vw, 0.8em);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Feature Buttons Mobile Layout */
+.feature-buttons-mobile {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    flex-shrink: 0;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Candy decorations - hidden when using bg.jpg */
+.feature-buttons-mobile::before,
+.feature-buttons-mobile::after {
+    display: none;
+}
+
+.buy-feature-box-mobile {
+    flex: 1;
+    background: linear-gradient(135deg, #FF8C00 0%, #FF6B9D 100%);
+    border-radius: 10px;
+    padding: 6px 8px;
+    box-shadow: 0 2px 8px rgba(255, 140, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.buy-feature-box-mobile:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(255, 140, 0, 0.3);
+}
+
+.buy-feature-box-mobile.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.box-label-mobile {
+    font-size: clamp(0.5em, 2vw, 0.65em);
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+}
+
+.box-value-mobile {
+    font-size: clamp(1em, 4vw, 1.5em);
+    font-weight: 900;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    line-height: 1.2;
+}
+
+.win-box-mobile {
+    flex: 1;
+    background: linear-gradient(135deg, #32CD32 0%, #FFD700 100%);
+    border-radius: 10px;
+    padding: 6px 8px;
+    box-shadow: 0 2px 8px rgba(50, 205, 50, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.box-feature-mobile {
+    font-size: clamp(0.4em, 1.8vw, 0.55em);
+    color: rgba(255, 255, 255, 0.95);
+    margin: 3px 0;
+    line-height: 1.2;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.feature-toggle-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    margin-top: 4px;
+    padding: 3px 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.feature-toggle-mobile:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.feature-toggle-mobile.active {
+    background: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.feature-toggle-mobile.active .toggle-arrow {
+    transform: rotate(180deg);
+}
+
+.toggle-arrow {
+    color: white;
+    font-size: 1em;
+    font-weight: bold;
+}
+
+.toggle-status {
+    color: white;
+    font-size: clamp(0.6em, 2vw, 0.7em);
+    font-weight: 700;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Bottom Panel Mobile - Transparent with bg.jpg background */
+.bottom-panel-mobile {
+    background: transparent;
+    padding: 6px 4px;
+    margin: 0;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Candy decorations - hidden when using bg.jpg */
+.bottom-panel-mobile::before,
+.bottom-panel-mobile::after {
+    display: none;
+}
+
+.spin-controls-mobile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.bet-control-btn-mobile {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    background: #333;
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 40px;
+    min-height: 40px;
+}
+
+.bet-control-btn-mobile:active {
+    transform: scale(0.9);
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+.spin-button-mobile {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    background: #333;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 60px;
+    min-height: 60px;
+}
+
+.spin-button-mobile:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.spin-button-mobile:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.spin-icon-mobile {
+    font-size: 1.5em;
+    color: white;
+    font-weight: bold;
+}
+
+.bottom-nav-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 12px;
+    background: rgba(51, 51, 51, 0.95);
+    border-radius: 25px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.nav-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    background: #333;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75em;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 28px;
+    min-height: 28px;
+    flex-shrink: 0;
+}
+
+.nav-icon-btn:active {
+    transform: scale(0.9);
+    background: #444;
+}
+
+.credit-bet-display-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: white;
+    font-size: clamp(0.7em, 2.2vw, 0.85em);
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+}
+
+.credit-display,
+.bet-display {
+    display: inline;
+}
+
+.credit-display span,
+.bet-display span {
+    font-weight: 900;
+}
+
+.divider {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 6px;
+    font-weight: 400;
+}
+
+.developer-info-mobile {
+    text-align: center;
+    color: rgba(0, 0, 0, 0.6);
+    font-size: clamp(0.5em, 1.8vw, 0.65em);
+    margin-top: 4px;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+/* Desktop layout - show by default */
+.main-game-layout {
+    display: flex;
+}
+
+.left-panel {
+    display: flex;
+}
+
+.bottom-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    margin: 10px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    gap: 15px;
+}
+
+/* Hide mobile elements on desktop */
+.feature-buttons-mobile,
+.bottom-panel-mobile {
+    display: none;
+}
+
+.bottom-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+}
+
+.game-logo {
+    font-weight: 700;
+    color: #666;
+    font-size: 0.75em;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+.icon-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 28px;
+    min-height: 28px;
+}
+
+.icon-btn:hover {
+    background: #f0f0f0;
+    transform: scale(1.1);
+}
+
+.bottom-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.credit-bet-info {
+    display: flex;
+    gap: 20px;
+}
+
+.credit-box,
+.bet-box {
+    text-align: center;
+}
+
+.credit-box .label,
+.bet-box .label {
+    font-size: 0.7em;
+    color: #666;
+    margin-bottom: 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.credit-box .value,
+.bet-box .value {
+    font-size: 1.2em;
+    font-weight: 900;
+    color: #333;
+    font-family: 'Arial', sans-serif;
+}
+
+.spin-text {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+}
+
+.spin-button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.auto-play-text {
+    font-size: 0.65em;
+    font-weight: 600;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+.bet-control-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #FF6B9D;
+    background: white;
+    color: #FF6B9D;
+    font-size: 1.5em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(255, 107, 157, 0.3);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 38px;
+    min-height: 38px;
+}
+
+.bet-control-btn:hover {
+    background: #FF6B9D;
+    color: white;
+    transform: scale(1.1);
+}
+
+.bet-control-btn:active {
+    transform: scale(0.95);
+}
+
+.spin-button-main {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid #FF6B9D;
+    background: linear-gradient(135deg, #FF6B9D, #FF8FAB);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+    position: relative;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 90px;
+    min-height: 90px;
+    padding: 0;
+}
+
+.spin-icon {
+    font-size: 2.2em;
+    color: white;
+    font-weight: bold;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spin-button-main:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.6);
+}
+
+.spin-button-main:active {
+    transform: scale(0.95);
+}
+
+.spin-button-main:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.spin-arrows {
+    font-size: 1.8em;
+    margin-bottom: 3px;
+}
+
+.spin-label {
+    font-size: 0.6em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Animation variables */
+:root {
+    --animation-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --animation-fast: 0.25s; /* Optimized: Faster animations */
+    --animation-normal: 0.35s; /* Optimized: Faster animations */
+    --animation-slow: 0.5s; /* Optimized: Faster animations */
+    --animation-slower: 0.6s; /* Optimized: Faster animations */
+}
+
+/* Reel stopping animation */
+.cell.reel-stopping {
+    animation: reelStop var(--animation-normal) var(--animation-ease) forwards;
+    will-change: transform;
+}
+
+.cell.reel-stopping img {
+    animation: symbolFocus var(--animation-normal) var(--animation-ease) forwards;
+    will-change: transform, opacity, filter;
+}
+
+@keyframes reelStop {
+    0% {
+        transform: translateY(-3px);
+    }
+    50% {
+        transform: translateY(2px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes symbolFocus {
+    0% {
+        filter: blur(1.5px);
+        opacity: 0.9;
+    }
+    100% {
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+/* Winning animations */
+.cell.winning {
+    animation: winGlow var(--animation-normal) var(--animation-ease) infinite;
+    will-change: transform, box-shadow;
+    backface-visibility: hidden;
+}
+
+.cell.winning::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-radius: 12px;
+    background: radial-gradient(circle, rgba(255, 215, 0, 0.6), transparent);
+    animation: pulseGlow var(--animation-normal) var(--animation-ease) infinite;
+    z-index: -1;
+}
+
+.cell.winning img {
+    animation: symbolBounce var(--animation-normal) var(--animation-ease) infinite;
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+@keyframes winGlow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.6);
+    }
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes symbolBounce {
+    0%, 100% {
+        transform: translateY(0) scale(2.5);
+    }
+    50% {
+        transform: translateY(-5px) scale(2.5);
+    }
+}
+
+/* Explosion animation */
+.cell.exploding img {
+    animation: explode var(--animation-normal) var(--animation-ease) forwards;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(2.5) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(2.5) rotate(180deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(2.5) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Sparkle particles */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: radial-gradient(circle, #FFD700, #FFA500);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 100;
+    animation: sparkleFloat var(--animation-slow) var(--animation-ease) forwards;
+}
+
+@keyframes sparkleFloat {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx, 0), var(--ty, 0)) scale(0);
+    }
+}
+
+/* Cascade animation */
+/* IMPORTANT: Cells must NEVER move - only images move */
+.cell.cascading {
+    /* Cell stays fixed - no transform animation on cell */
+    opacity: 1 !important; /* Ensure cell is always visible */
+    transform: none !important; /* Cells must never move */
+}
+
+.cell.cascading img {
+    animation: symbolDrop 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; /* Optimized: Faster */
+    will-change: transform;
+    backface-visibility: hidden;
+    opacity: 1 !important; /* Ensure images are always visible during cascade */
+    display: block !important;
+    visibility: visible !important;
+    position: absolute; /* Allow img to move independently of cell */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes symbolDrop {
+    0% {
+        transform: translateY(var(--cascade-start, -100%)) scale(2.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0) scale(2.5);
+        opacity: 1;
+    }
+}
+
+/* Removing animation */
+.cell.removing img {
+    animation: removeSymbol var(--animation-fast) var(--animation-ease) forwards;
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+}
+
+@keyframes removeSymbol {
+    0% {
+        transform: scale(2.5);
+        opacity: 1;
+        filter: brightness(1);
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+        filter: brightness(0);
+    }
+}
+
+/* Grid shake */
+.game-board.shaking {
+    animation: shake var(--animation-normal) var(--animation-ease);
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-3px) rotate(-1deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(3px) rotate(1deg);
+    }
+}
+
+/* Landing animation */
+.cell.landing {
+    animation: landSymbol var(--animation-normal) var(--animation-ease) forwards;
+}
+
+@keyframes landSymbol {
+    0% {
+        transform: translateY(-10px) scale(0.9);
+    }
+    60% {
+        transform: translateY(2px) scale(1.02);
+    }
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Win animation - Enhanced with beautiful design */
+.win-animation {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.win-animation.show {
+    opacity: 1;
+    animation: winFadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.win-animation.show .win-animation-content {
+    animation: winPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               winPulseShadow 2s ease-in-out infinite 0.6s,
+               winPulseFloat 3s ease-in-out infinite 0.6s;
+}
+
+.win-animation-content {
+    position: relative;
+    text-align: center;
+    padding: 40px 60px;
+    background: linear-gradient(135deg, 
+        rgba(255, 215, 0, 0.95) 0%, 
+        rgba(255, 140, 0, 0.95) 50%, 
+        rgba(255, 69, 0, 0.95) 100%);
+    border-radius: 30px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(255, 215, 0, 0.6),
+        inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    min-width: 400px;
+    overflow: hidden;
+    transform: scale(0.3) rotateY(-180deg) rotateX(90deg);
+    opacity: 0;
+    filter: blur(20px);
+}
+
+.win-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, 
+        rgba(255, 215, 0, 0.4) 0%, 
+        rgba(255, 140, 0, 0.3) 30%, 
+        transparent 70%);
+    border-radius: 50%;
+    animation: winGlowPulse 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.win-title {
+    font-size: 3.5em;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 
+        0 0 20px rgba(255, 215, 0, 1),
+        0 0 40px rgba(255, 140, 0, 0.8),
+        3px 3px 10px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(255, 215, 0, 0.6);
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: winTitleShake 0.5s ease-in-out,
+               winTitleGlow 2s ease-in-out infinite 0.5s;
+    font-family: 'Arial Black', Arial, sans-serif;
+}
+
+.win-amount-container {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+    position: relative;
+}
+
+.win-currency {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-shadow: 
+        0 0 15px rgba(255, 215, 0, 1),
+        2px 2px 8px rgba(0, 0, 0, 0.5);
+    animation: winCurrencyPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.win-amount {
+    font-size: 5em;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 
+        0 0 25px rgba(255, 215, 0, 1),
+        0 0 50px rgba(255, 140, 0, 0.8),
+        4px 4px 12px rgba(0, 0, 0, 0.6),
+        0 0 80px rgba(255, 215, 0, 0.5);
+    letter-spacing: 2px;
+    font-family: 'Arial Black', Arial, sans-serif;
+    animation: winAmountCount 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
+               winAmountPulse 1.5s ease-in-out infinite 1.1s;
+    display: inline-block;
+    min-width: 200px;
+}
+
+.win-subtitle {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 
+        0 0 15px rgba(255, 215, 0, 0.8),
+        2px 2px 6px rgba(0, 0, 0, 0.4);
+    margin-top: 15px;
+    animation: winSubtitleFade 0.6s ease-out 0.5s both;
+    letter-spacing: 2px;
+}
+
+.win-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 30px;
+}
+
+.win-particles::before,
+.win-particles::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: winParticleFloat 3s ease-in-out infinite;
+}
+
+.win-particles::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.win-particles::after {
+    top: 60%;
+    right: 15%;
+    animation-delay: 1.5s;
+    width: 15px;
+    height: 15px;
+}
+
+/* Animations */
+@keyframes winFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes winPopIn {
+    0% {
+        transform: scale(0.3) rotateY(-180deg) rotateX(90deg) translateY(0px);
+        opacity: 0;
+        filter: blur(20px);
+    }
+    50% {
+        transform: scale(1.1) rotateY(10deg) rotateX(-5deg) translateY(-5px);
+        opacity: 1;
+        filter: blur(0);
+    }
+    70% {
+        transform: scale(0.95) rotateY(-5deg) rotateX(2deg) translateY(-3px);
+    }
+    100% {
+        transform: scale(1) rotateY(0deg) rotateX(0deg) translateY(0px);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes winPulseShadow {
+    0%, 100% {
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.5),
+            0 0 100px rgba(255, 215, 0, 0.6),
+            inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 25px 70px rgba(0, 0, 0, 0.6),
+            0 0 120px rgba(255, 215, 0, 0.8),
+            inset 0 2px 10px rgba(255, 255, 255, 0.4);
+    }
+}
+
+@keyframes winPulseFloat {
+    0%, 100% {
+        transform: scale(1) translateY(0px);
+    }
+    25% {
+        transform: scale(1.02) translateY(-5px);
+    }
+    50% {
+        transform: scale(1.02) translateY(-10px);
+    }
+    75% {
+        transform: scale(1.01) translateY(-5px);
+    }
+}
+
+@keyframes winGlowPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+@keyframes winTitleShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-3px) rotate(-1deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(3px) rotate(1deg);
+    }
+}
+
+@keyframes winTitleGlow {
+    0%, 100% {
+        text-shadow: 
+            0 0 20px rgba(255, 215, 0, 1),
+            0 0 40px rgba(255, 140, 0, 0.8),
+            3px 3px 10px rgba(0, 0, 0, 0.5),
+            0 0 60px rgba(255, 215, 0, 0.6);
+    }
+    50% {
+        text-shadow: 
+            0 0 30px rgba(255, 215, 0, 1),
+            0 0 60px rgba(255, 140, 0, 1),
+            3px 3px 10px rgba(0, 0, 0, 0.5),
+            0 0 100px rgba(255, 215, 0, 0.8);
+    }
+}
+
+@keyframes winCurrencyPop {
+    0% {
+        transform: scale(0) rotate(-180deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.2) rotate(10deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes winAmountCount {
+    0% {
+        transform: scale(0) translateY(50px);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    50% {
+        transform: scale(1.2) translateY(-10px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes winAmountPulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 
+            0 0 25px rgba(255, 215, 0, 1),
+            0 0 50px rgba(255, 140, 0, 0.8),
+            4px 4px 12px rgba(0, 0, 0, 0.6),
+            0 0 80px rgba(255, 215, 0, 0.5);
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 
+            0 0 35px rgba(255, 215, 0, 1),
+            0 0 70px rgba(255, 140, 0, 1),
+            4px 4px 12px rgba(0, 0, 0, 0.6),
+            0 0 120px rgba(255, 215, 0, 0.7);
+    }
+}
+
+@keyframes winSubtitleFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes winParticleFloat {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Win animation exit */
+.win-animation.hiding {
+    animation: winFadeOut 0.5s ease-in forwards;
+}
+
+.win-animation.hiding .win-animation-content {
+    animation: winPopOut 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+
+@keyframes winFadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes winPopOut {
+    0% {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.5) rotateY(180deg) rotateX(90deg);
+        opacity: 0;
+        filter: blur(20px);
+    }
+}
+
+/* Notification Modal - Freespin Notifications */
+.notification-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10001;
+    opacity: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.notification-modal.show {
+    opacity: 1;
+    pointer-events: all;
+    animation: notificationFadeIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.notification-content {
+    position: relative;
+    text-align: center;
+    padding: 30px 50px;
+    border-radius: 25px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(255, 215, 0, 0.6),
+        inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    border: 4px solid rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    min-width: 320px;
+    max-width: 90vw;
+    overflow: hidden;
+    transform: scale(0.3) rotateY(-180deg) rotateX(90deg);
+    opacity: 0;
+    filter: blur(20px);
+}
+
+.notification-modal.show .notification-content {
+    animation: notificationPopIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+               notificationPulseShadow 2s ease-in-out infinite 0.6s,
+               notificationFloat 3s ease-in-out infinite 0.6s;
+}
+
+.notification-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    animation: notificationGlowPulse 2s ease-in-out infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Freespin Notification Style */
+.freespin-notification {
+    background: linear-gradient(135deg, 
+        rgba(255, 20, 147, 0.95) 0%, 
+        rgba(255, 105, 180, 0.95) 50%, 
+        rgba(255, 192, 203, 0.95) 100%);
+}
+
+.freespin-notification + .notification-glow {
+    background: radial-gradient(circle, 
+        rgba(255, 20, 147, 0.5) 0%, 
+        rgba(255, 105, 180, 0.4) 30%, 
+        transparent 70%);
+}
+
+.notification-icon {
+    font-size: clamp(3em, 8vw, 4.5em);
+    margin-bottom: 12px;
+    animation: notificationIconBounce 1s ease-in-out infinite;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    line-height: 1;
+}
+
+.notification-title {
+    font-size: clamp(1.2em, 3.5vw, 1.8em);
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.8),
+        0 0 40px rgba(255, 20, 147, 0.6),
+        3px 3px 8px rgba(0, 0, 0, 0.5);
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: notificationTitleShake 0.5s ease-in-out,
+               notificationTitleGlow 2s ease-in-out infinite 0.5s;
+    font-family: 'Arial Black', Arial, sans-serif;
+    line-height: 1.2;
+}
+
+.notification-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0;
+    gap: 10px;
+}
+
+.count-number {
+    font-size: clamp(2.5em, 7vw, 4.5em);
+    font-weight: 900;
+    color: #FFFFFF;
+    text-shadow: 
+        0 0 25px rgba(255, 255, 255, 1),
+        0 0 50px rgba(255, 20, 147, 0.8),
+        4px 4px 10px rgba(0, 0, 0, 0.6);
+    letter-spacing: 2px;
+    font-family: 'Arial Black', Arial, sans-serif;
+    animation: notificationCountPop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both,
+               notificationCountPulse 1.5s ease-in-out infinite 1.1s;
+    display: inline-block;
+    line-height: 1;
+}
+
+.count-label {
+    font-size: clamp(1em, 3vw, 1.5em);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 
+        0 0 15px rgba(255, 20, 147, 0.8),
+        2px 2px 5px rgba(0, 0, 0, 0.4);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.notification-message {
+    font-size: clamp(0.8em, 2.2vw, 1.1em);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 
+        0 0 10px rgba(255, 255, 255, 0.6),
+        1px 1px 3px rgba(0, 0, 0, 0.3);
+    margin-top: 12px;
+    animation: notificationMessageFade 0.6s ease-out 0.5s both;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    padding: 0 10px;
+}
+
+.buy-freespin-confirm .notification-message {
+    font-size: clamp(0.9em, 2.5vw, 1.2em);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.notification-message span {
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 
+        0 0 15px rgba(255, 215, 0, 1),
+        2px 2px 5px rgba(0, 0, 0, 0.4);
+}
+
+.notification-button {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: #000;
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    font-size: clamp(0.9em, 2.2vw, 1.2em);
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 
+        0 4px 15px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(255, 215, 0, 0.6);
+    transition: all 0.3s ease;
+    animation: notificationButtonFade 0.6s ease-out 0.7s both;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+.notification-button:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(255, 215, 0, 0.8);
+}
+
+.notification-button:active {
+    transform: scale(0.95);
+}
+
+.notification-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 25px;
+}
+
+/* Freespin End Notification Style */
+.freespin-end-notification {
+    background: linear-gradient(135deg, 
+        rgba(138, 43, 226, 0.95) 0%, 
+        rgba(186, 85, 211, 0.95) 50%, 
+        rgba(221, 160, 221, 0.95) 100%);
+}
+
+.freespin-end-notification + .notification-glow {
+    background: radial-gradient(circle, 
+        rgba(138, 43, 226, 0.5) 0%, 
+        rgba(186, 85, 211, 0.4) 30%, 
+        transparent 70%);
+}
+
+/* Buy Freespin Confirmation Modal Style */
+.buy-freespin-confirm {
+    background: linear-gradient(135deg, 
+        rgba(30, 30, 30, 0.98) 0%, 
+        rgba(50, 50, 50, 0.98) 50%, 
+        rgba(30, 30, 30, 0.98) 100%);
+    border: 2px solid rgba(138, 43, 226, 0.6);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(138, 43, 226, 0.4),
+        inset 0 2px 10px rgba(255, 255, 255, 0.1);
+}
+
+.buy-freespin-confirm + .notification-glow {
+    background: radial-gradient(circle, 
+        rgba(138, 43, 226, 0.4) 0%, 
+        rgba(75, 0, 130, 0.3) 30%, 
+        transparent 70%);
+}
+
+.notification-price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+    gap: 8px;
+}
+
+.price-label {
+    font-size: clamp(0.9em, 2.5vw, 1.1em);
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.price-value {
+    font-size: clamp(2em, 6vw, 3em);
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 
+        0 0 20px rgba(255, 215, 0, 0.8),
+        0 0 40px rgba(255, 215, 0, 0.6),
+        2px 2px 5px rgba(0, 0, 0, 0.6);
+    font-family: 'Arial Black', Arial, sans-serif;
+    animation: notificationCountPulse 1.5s ease-in-out infinite;
+}
+
+.notification-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    justify-content: center;
+    align-items: center;
+}
+
+.notification-button.confirm-btn {
+    background: linear-gradient(135deg, #9d4edd, #7b2cbf);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 12px 35px;
+    min-width: 120px;
+    animation: notificationButtonFade 0.6s ease-out 0.5s both;
+}
+
+.notification-button.confirm-btn:hover {
+    background: linear-gradient(135deg, #b179e6, #9d4edd);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(157, 78, 221, 0.8);
+}
+
+.notification-button.cancel-btn {
+    background: linear-gradient(135deg, #4a4a4a, #2a2a2a);
+    color: white;
+    border: 2px solid rgba(138, 43, 226, 0.4);
+    padding: 12px 35px;
+    min-width: 120px;
+    animation: notificationButtonFade 0.6s ease-out 0.6s both;
+}
+
+.notification-button.cancel-btn:hover {
+    background: linear-gradient(135deg, #5a5a5a, #3a3a3a);
+    border-color: rgba(138, 43, 226, 0.6);
+    box-shadow: 
+        0 6px 20px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(138, 43, 226, 0.4);
+}
+
+.notification-button.cancel-btn:active {
+    transform: scale(0.95);
+}
+
+/* Buy Freespin Confirmation specific button styles */
+.notification-buttons .notification-button {
+    margin-top: 0;
+}
+
+/* Notification Animations */
+@keyframes notificationFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes notificationPopIn {
+    0% {
+        transform: scale(0.3) rotateY(-180deg) rotateX(90deg) translateY(0px);
+        opacity: 0;
+        filter: blur(20px);
+    }
+    50% {
+        transform: scale(1.1) rotateY(10deg) rotateX(-5deg) translateY(-5px);
+        opacity: 1;
+        filter: blur(0);
+    }
+    70% {
+        transform: scale(0.95) rotateY(-5deg) rotateX(2deg) translateY(-3px);
+    }
+    100% {
+        transform: scale(1) rotateY(0deg) rotateX(0deg) translateY(0px);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes notificationPulseShadow {
+    0%, 100% {
+        box-shadow: 
+            0 20px 60px rgba(0, 0, 0, 0.5),
+            0 0 100px rgba(255, 215, 0, 0.6),
+            inset 0 2px 10px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        box-shadow: 
+            0 25px 70px rgba(0, 0, 0, 0.6),
+            0 0 120px rgba(255, 215, 0, 0.8),
+            inset 0 2px 10px rgba(255, 255, 255, 0.4);
+    }
+}
+
+@keyframes notificationFloat {
+    0%, 100% {
+        transform: scale(1) translateY(0px);
+    }
+    25% {
+        transform: scale(1.02) translateY(-5px);
+    }
+    50% {
+        transform: scale(1.02) translateY(-10px);
+    }
+    75% {
+        transform: scale(1.01) translateY(-5px);
+    }
+}
+
+@keyframes notificationGlowPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+@keyframes notificationIconBounce {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    50% {
+        transform: translateY(-10px) scale(1.1);
+    }
+}
+
+@keyframes notificationTitleShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-2px) rotate(-0.5deg);
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(2px) rotate(0.5deg);
+    }
+}
+
+@keyframes notificationTitleGlow {
+    0%, 100% {
+        text-shadow: 
+            0 0 20px rgba(255, 255, 255, 0.8),
+            0 0 40px rgba(255, 20, 147, 0.6),
+            3px 3px 8px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        text-shadow: 
+            0 0 30px rgba(255, 255, 255, 1),
+            0 0 60px rgba(255, 20, 147, 0.9),
+            3px 3px 8px rgba(0, 0, 0, 0.5);
+    }
+}
+
+@keyframes notificationCountPop {
+    0% {
+        transform: scale(0) translateY(50px);
+        opacity: 0;
+        filter: blur(10px);
+    }
+    50% {
+        transform: scale(1.2) translateY(-10px);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes notificationCountPulse {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 
+            0 0 25px rgba(255, 255, 255, 1),
+            0 0 50px rgba(255, 20, 147, 0.8),
+            4px 4px 10px rgba(0, 0, 0, 0.6);
+    }
+    50% {
+        transform: scale(1.05);
+        text-shadow: 
+            0 0 35px rgba(255, 255, 255, 1),
+            0 0 70px rgba(255, 20, 147, 1),
+            4px 4px 10px rgba(0, 0, 0, 0.6);
+    }
+}
+
+@keyframes notificationMessageFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(5px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes notificationButtonFade {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Notification Modal Exit */
+.notification-modal.hiding {
+    animation: notificationFadeOut 0.5s ease-in forwards;
+}
+
+.notification-modal.hiding .notification-content {
+    animation: notificationPopOut 0.5s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+}
+
+@keyframes notificationFadeOut {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes notificationPopOut {
+    0% {
+        transform: scale(1) rotateY(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0.5) rotateY(180deg) rotateX(90deg);
+        opacity: 0;
+        filter: blur(20px);
+    }
+}
+
+@keyframes notificationParticleFloat {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-80px) translateX(30px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes notificationParticleFloat2 {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-80px) translateX(-30px) rotate(-360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes notificationParticleFloat3 {
+    0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) translateX(20px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Confetti */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #FFD700;
+    animation: confettiFall 2.5s var(--animation-ease) forwards;
+}
+
+.confetti:nth-child(2n) {
+    background: #FF6B9D;
+}
+
+.confetti:nth-child(3n) {
+    background: #4CAF50;
+}
+
+.confetti:nth-child(4n) {
+    background: #2196F3;
+}
+
+.confetti:nth-child(5n) {
+    background: #FF9800;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-100%) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100%) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Spinning state */
+.spin-button-main.spinning {
+    animation: spinButtonPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes spinButtonPulse {
+    0%, 100% {
+        box-shadow: 0 6px 20px rgba(255, 107, 157, 0.4);
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(255, 107, 157, 0.8);
+    }
+}
+
+/* Responsive design */
+/* Tablet and smaller */
+@media (max-width: 1024px) {
+    .game-container {
+        max-width: 100%;
+        padding: 6px 8px;
+    }
+    
+    .main-game-layout {
+        gap: 10px;
+    }
+    
+    .left-panel {
+        width: 150px;
+    }
+    
+    .game-board-wrapper {
+        max-width: 100%;
+    }
+    
+    .center-panel {
+        max-width: 100%;
+    }
+}
+
+/* Mobile landscape and tablet portrait */
+/* Desktop layout - show by default */
+@media (min-width: 769px) {
+    .main-game-layout,
+    .left-panel,
+    .bottom-panel {
+        display: flex !important;
+    }
+    
+    .feature-buttons-mobile,
+    .bottom-panel-mobile {
+        display: none !important;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .main-game-layout,
+    .left-panel,
+    .bottom-panel {
+        display: none !important;
+    }
+    
+    .feature-buttons-mobile,
+    .bottom-panel-mobile {
+        display: flex !important;
+    }
+    
+    .game-container {
+        padding: 5px 6px;
+        max-width: 100%;
+    }
+    
+    .top-banner {
+        padding: 5px 8px;
+        font-size: clamp(0.45em, 2vw, 0.6em);
+        margin-bottom: 6px;
+    }
+    
+    .main-game-layout {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .left-panel {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-around;
+        gap: 6px;
+    }
+    
+    .buy-feature-box,
+    .win-box {
+        flex: 1;
+        min-width: 0;
+        padding: 8px;
+        max-width: 48%;
+    }
+    
+    .box-label {
+        font-size: 0.6em;
+    }
+    
+    .box-value {
+        font-size: 1em;
+    }
+    
+    .buy-feature-btn,
+    .feature-toggle-btn {
+        padding: 6px;
+        font-size: 0.7em;
+    }
+    
+    .box-feature {
+        font-size: 0.55em;
+    }
+    
+    .center-panel {
+        width: 100%;
+        max-width: 100%;
+        order: -1;
+    }
+    
+    .game-board-wrapper {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .candy-cane-border {
+        padding: 3px;
+    }
+    
+    .game-board-container {
+        padding: 4px;
+    }
+    
+    .game-board {
+        gap: 2px;
+    }
+    
+    .cell {
+        border-radius: 3px;
+    }
+    
+    .bottom-panel {
+        flex-direction: column;
+        gap: 10px;
+        padding: 6px 8px;
+        margin-top: 6px;
+    }
+    
+    .bottom-left {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .game-logo {
+        font-size: 0.65em;
+    }
+    
+    .icon-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9em;
+    }
+    
+    .bottom-center {
+        width: 100%;
+    }
+    
+    .credit-bet-info {
+        gap: 20px;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .credit-box .label,
+    .bet-box .label {
+        font-size: 0.6em;
+    }
+    
+    .credit-box .value,
+    .bet-box .value {
+        font-size: 1em;
+    }
+    
+    .spin-text {
+        font-size: 0.7em;
+    }
+    
+    .bottom-right {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .bet-control-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3em;
+    }
+    
+    .spin-button-main {
+        width: 80px;
+        height: 80px;
+    }
+    
+    .spin-arrows {
+        font-size: 1.5em;
+    }
+    
+    .spin-label {
+        font-size: 0.55em;
+    }
+    
+    .freespin-indicator {
+        padding: 8px;
+    }
+    
+    .freespin-label {
+        font-size: 0.65em;
+    }
+    
+    .freespin-count {
+        font-size: 1.5em;
+    }
+}
+
+/* Mobile portrait - small screens */
+@media (max-width: 480px) {
+    body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .game-wrapper {
+        min-height: 100vh;
+        height: auto;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    
+    .game-container {
+        padding: 4px;
+        min-height: 100vh;
+        height: auto;
+        overflow-y: visible;
+    }
+    
+    .top-banner {
+        padding: 4px 6px;
+        font-size: clamp(0.4em, 2.5vw, 0.55em);
+        margin-bottom: 4px;
+        border-radius: 8px;
+    }
+    
+    .main-game-layout {
+        gap: 6px;
+        flex: 0 1 auto;
+    }
+    
+    .left-panel {
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+    }
+    
+    .buy-feature-box,
+    .win-box {
+        max-width: 100%;
+        width: 100%;
+        padding: 6px;
+    }
+    
+    .box-label {
+        font-size: 0.55em;
+        margin-bottom: 4px;
+    }
+    
+    .box-value {
+        font-size: 0.9em;
+        margin-bottom: 6px;
+    }
+    
+    .buy-feature-btn,
+    .feature-toggle-btn {
+        padding: 5px;
+        font-size: 0.65em;
+    }
+    
+    .box-feature {
+        font-size: 0.5em;
+        margin: 4px 0;
+    }
+    
+    .center-panel {
+        width: 100%;
+        order: -1;
+    }
+    
+    .game-board-wrapper {
+        width: 100%;
+    }
+    
+    .candy-cane-border {
+        padding: 2px;
+        border-radius: 8px;
+    }
+    
+    .game-board-container {
+        padding: 3px;
+        border-radius: 6px;
+    }
+    
+    .game-board {
+        gap: 1.5px;
+    }
+    
+    .cell {
+        border-radius: 2px;
+    }
+    
+    .cell img {
+        transform: scale(2);
+    }
+    
+    .bottom-panel {
+        padding: 5px 6px;
+        margin-top: 4px;
+        border-radius: 8px;
+        gap: 8px;
+    }
+    
+    .bottom-left {
+        gap: 6px;
+    }
+    
+    .game-logo {
+        font-size: 0.6em;
+    }
+    
+    .icon-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 0.8em;
+    }
+    
+    .credit-bet-info {
+        gap: 15px;
+    }
+    
+    .credit-box .label,
+    .bet-box .label {
+        font-size: 0.55em;
+        margin-bottom: 2px;
+    }
+    
+    .credit-box .value,
+    .bet-box .value {
+        font-size: 0.9em;
+    }
+    
+    .spin-text {
+        font-size: 0.65em;
+    }
+    
+    .bottom-right {
+        gap: 8px;
+    }
+    
+    .bet-control-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.2em;
+    }
+    
+    .spin-button-main {
+        width: 70px;
+        height: 70px;
+        border-width: 2px;
+    }
+    
+    .spin-arrows {
+        font-size: 1.3em;
+        margin-bottom: 2px;
+    }
+    
+    .spin-label {
+        font-size: 0.5em;
+    }
+    
+    .freespin-indicator {
+        padding: 6px;
+    }
+    
+    .freespin-label {
+        font-size: 0.6em;
+        margin-bottom: 4px;
+    }
+    
+    .freespin-count {
+        font-size: 1.3em;
+    }
+    
+    .multiplier-value {
+        font-size: 0.7em;
+        padding: 2px 6px;
+        bottom: 3px;
+        right: 3px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    .top-banner {
+        font-size: clamp(0.35em, 3vw, 0.5em);
+        padding: 3px 4px;
+    }
+    
+    .buy-feature-box,
+    .win-box {
+        padding: 5px;
+    }
+    
+    .box-label {
+        font-size: 0.5em;
+    }
+    
+    .box-value {
+        font-size: 0.8em;
+    }
+    
+    .game-board {
+        gap: 1px;
+    }
+    
+    .cell img {
+        transform: scale(1.8);
+    }
+    
+    .spin-button-main {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .bet-control-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 1.1em;
+    }
+}
+
+/* Landscape orientation for mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .game-container {
+        padding: 4px 6px;
+    }
+    
+    .main-game-layout {
+        flex-direction: row;
+        gap: 6px;
+    }
+    
+    .left-panel {
+        width: 140px;
+        flex-direction: column;
+    }
+    
+    .buy-feature-box,
+    .win-box {
+        max-width: 100%;
+    }
+    
+    .center-panel {
+        order: 0;
+        flex: 1;
+    }
+    
+    .bottom-panel {
+        flex-direction: row;
+        padding: 4px 6px;
+    }
+    
+    .bottom-left,
+    .bottom-center,
+    .bottom-right {
+        flex: 1;
+    }
+    
+    .bottom-center {
+        order: 2;
+    }
+    
+    .bottom-right {
+        order: 3;
+        justify-content: flex-end;
+    }
+}
+
