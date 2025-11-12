@@ -2315,12 +2315,17 @@ body {
 
 /* Mobile layout */
 @media (max-width: 768px) {
-    .main-game-layout,
+    /* Keep main-game-layout visible, but hide side panels */
+    .main-game-layout {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
     .left-panel,
     .bottom-panel {
         display: none !important;
     }
-    
+
     .feature-buttons-mobile,
     .bottom-panel-mobile {
         display: flex !important;
@@ -2379,6 +2384,8 @@ body {
         width: 100%;
         max-width: 100%;
         order: -1;
+        display: flex !important;
+        flex: 1;
     }
     
     .game-board-wrapper {
